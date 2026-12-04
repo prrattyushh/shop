@@ -1,30 +1,37 @@
 # Allied Electrical & Gift Centre — Digital Business Card & Catalog
 
-A premium, responsive one-page site for **Allied Electrical & Gift Centre**, NH-5, Shoghi, Shimla (H.P.). Designed to be opened when someone taps the shop's **NFC tag** — it works as a digital business card (tap-to-call, WhatsApp, save contact) and as a product catalog.
+A photograph-led, editorial one-pager for **Allied Electrical & Gift Centre**, NH-5, Shoghi, Shimla (H.P.). It opens when someone taps the shop's **NFC tag**: a digital business card (tap-to-call, WhatsApp, save contact) and a product catalogue in one.
+
+Designed as a *place* page — warm paper ground, ink serif type, square edges, hairline rules, real photographs — in the spirit of figma.com-grade editorial sites. No dark-tech effects, no gradient text, no scroll-fade reveals: the hero enters once on load, every link answers the pointer, and one statement lights up as the page's dealt moment.
 
 ## What's inside
 
 ```
-index.html          → the whole site (single page, 4 sections)
-assets/styles.css   → design system (dark + copper premium theme)
-assets/script.js    → header, reveal animations, mobile call bar
-assets/favicon.svg  → bolt logo tile
-assets/og-image.jpg → preview card shown when the link is shared on WhatsApp etc.
-contact.vcf         → "Save contact card" download (Sanjeev Kumar Sharma)
+index.html                      → the whole site (single page, one section per screen)
+assets/styles.css               → design system (paper/ink/brass tokens, motion layer)
+assets/script.js                → hero entrance, phone bar, statement moment
+assets/favicon.svg              → bolt tile
+assets/fonts/*.woff2            → self-hosted variable fonts (Fraunces + Inter, subset)
+assets/og-image.jpg             → share preview card (WhatsApp etc.)
+photos/*.jpg                    → optimised photographs (hero, visit, catalog, story, close)
+contact.vcf                     → "Save contact card" download (Sanjeev Kumar Sharma)
 ```
 
-No build step, no frameworks, no external assets except Google Fonts — it loads fast on cheap Android phones over mobile data, which is exactly what an NFC tap audience will be using.
+No build step, no frameworks, no third-party requests — fonts are self-hosted and subset (~340 KB for all three variable faces), photographs are progressive JPEGs. The whole page transfers in well under a megabyte, which matters when a customer taps an NFC tag on mobile data.
 
 ## Sections
 
-1. **Hero** — shop name, location chip, one-tap call + save-contact buttons
-2. **Brand marquee** — scrolling strip of stocked brands
-3. **Catalog** — 6 category cards: switches & wiring accessories (Lauritz Knudsen), wires & cables, geysers, lighting, conduits & pipes, protection & distribution — plus the Gift Centre banner (crockery, cellphones, toys & gifts)
-4. **Brands grid** — L&T, Lauritz Knudsen, Havells, Bajaj, Racold, Anchor by Panasonic, Orient, Jaquar, Orpat, D-Plast, Rio
-5. **About** — family-run story + trust points
-6. **Visit** — call mobile, call landline (0177-2860786), WhatsApp, Google Maps directions
+1. **Hero** — the shop's name set large, one fact, the photograph of the switch wall, one main action (call the shop) + "Browse the catalog"
+2. **Visit** (always screen two) — address linked to Google Maps, both phones, "Get directions", and what to expect at the counter
+3. **Dealt moment** — "From one switch to the whole house…" statement that lights up word by word
+4. **Catalog** — ruled price-list rows in two groups (wiring & protection / light, water & everyday), photographs beside them
+5. **Story** — the family counter, with the crockery shelves
+6. **Gift band** — the other half of the name
+7. **Brands** — plain text list: Havells · Lauritz Knudsen · L&T · Bajaj · Racold · Anchor · Orient · Jaquar · Orpat · D-Plast · Rio
+8. **Close band** — dark, with the filament-bulb photograph and the call action
+9. **Footer** — the address set large, phones, WhatsApp, vCard, and the shop's name set wide
 
-A sticky **Call now / WhatsApp** bar appears on phones once the visitor scrolls past the hero.
+On phones a sticky **Call the shop / WhatsApp** bar appears once the hero scrolls away (and hides over the close band, which has its own call action).
 
 ## Local preview
 
@@ -47,20 +54,22 @@ After deploying, test the live URL on your phone first: tap-to-call, WhatsApp, M
 
 ## Writing the NFC tag
 
-1. Buy NTAG213/NTAG215 tags (stickers, cards, or a standee card for the counter). NTAG213 (144 bytes) is enough — a plain URL fits easily.
+1. Buy NTAG213/NTAG215 tags (stickers, cards, or a counter standee). A plain URL record fits easily.
 2. Install the **NFC Tools** app (wakdev — free on Play Store/App Store).
-3. Open app → **Write** → **Add a record** → **URL** → paste the live URL (e.g. `https://alliedelectrical.in`) → **Write** → hold the tag to the phone until it confirms.
+3. Open app → **Write** → **Add a record** → **URL** → paste the live URL → **Write** → hold the tag to the phone until it confirms.
 4. **Lock the tag** (optional, recommended): NFC Tools → Other → Lock tag. Locking is permanent — test the written tag on a second phone before locking.
-5. Practical placement: on the shop counter as a standee, beside the billing desk, and/or on the door. Tip: iPhone NFC readers only activate near the top edge of the phone; Android near the back.
+5. Placement: a standee on the counter, beside the billing desk, and/or on the door. iPhones read NFC near the top edge; Androids near the back.
 
 ## Customizing
 
-- **Phones / WhatsApp number** — search `+919816366588` in `index.html` and replace everywhere (header CTA, visit cards, mobile bar, `wa.me` link), plus `contact.vcf`.
-- **Colors** — tweak the CSS variables at the top of `assets/styles.css` (`--copper-2`, `--bg`, etc.).
-- **Catalog items / brands** — edit the `#catalog` and `#brands` sections in `index.html`.
-- **Share preview image** — replace `assets/og-image.jpg` (1200×630) if you rebrand.
+- **Phones / WhatsApp** — search `+919816366588` in `index.html` and replace everywhere (header, hero, visit, close band, footer, action bar, `wa.me` links), plus `contact.vcf`.
+- **Colors** — the tokens at the top of `assets/styles.css` (`--paper`, `--ink`, `--accent`).
+- **Catalog rows / brands** — the `#catalog` and `#brands` sections in `index.html` (the rows are plain `<li>` markup).
+- **Photographs** — replace files in `photos/` with the shop's own shots at the same aspect ratios; keep them un-upscaled.
+- **Share preview** — replace `assets/og-image.jpg` (1200×630).
 
 ## Notes
 
-- Product photos, the shop's Google Maps listing link, and opening hours are easy add-ons later — the contact card and maps link already use a search URL that resolves the shop on Google Maps.
-- Fonts load from Google Fonts; the site degrades gracefully to system fonts offline.
+- Opening hours were not in the brief, so the page deliberately avoids an open-now claim; add hours to the Visit section once known.
+- The Google Maps links use a search URL that resolves the shop; swap in the shop's listing link once it has one.
+- Fonts: Fraunces (SIL OFL, undercasetype) and Inter (SIL OFL, rsms), subset with pyftsubset.

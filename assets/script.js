@@ -1,51 +1,71 @@
-/* Allied Electrical & Gift Centre — light interactions */
+/* Allied Electrical & Gift Centre — motion layer
+   Hero entrance once on load; phone bar after the hero; one dealt moment. */
 
 (function () {
   "use strict";
 
-  // Sticky header state
-  var head = document.querySelector(".site-head");
-  var mobileCta = document.querySelector(".mobile-cta");
+  var root = document.documentElement;
+
+  /* ── hero entrance: play once, then leave the page at rest ── */
+  function playEntrance() {
+    if (root.classList.contains("enter-play") || root.classList.contains("enter-skip")) return;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        root.classList.add("enter-play");
+      });
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", playEntrance, { once: true });
+  } else {
+    playEntrance();
+  }
+
+  /* ── phone bar: appears after the hero's button scrolls away,
+        hides on screens that already show a call action ─────── */
+  var bar = document.querySelector("[data-actionbar]");
   var hero = document.querySelector(".hero");
+  var closeBand = document.querySelector(".close-band");
 
   function onScroll() {
+    if (!bar || !hero) return;
     var y = window.scrollY || window.pageYOffset;
-    if (head) head.classList.toggle("scrolled", y > 24);
+    var heroEnd = hero.offsetTop + hero.offsetHeight - 140;
+    var show = y > heroEnd;
 
-    // show quick-call bar once the hero is behind us
-    if (hero && mobileCta) {
-      var heroBottom = hero.offsetTop + hero.offsetHeight - 120;
-      mobileCta.classList.toggle("show", y > heroBottom);
+    if (show && closeBand) {
+      var rect = closeBand.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) show = false; // close band shows its own Call button
     }
+    bar.classList.toggle("show", show);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
   onScroll();
 
-  // Reveal-on-scroll with gentle stagger inside groups
-  var staggerGroups = document.querySelectorAll("[data-stagger]");
-
-  var io = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-  );
-
-  staggerGroups.forEach(function (group) {
-    var items = group.querySelectorAll(".reveal");
-    items.forEach(function (item, i) {
-      item.style.transitionDelay = Math.min(i * 70, 420) + "ms";
+  /* ── the dealt moment: the statement lights up, word by word ── */
+  var statement = document.getElementById("statement");
+  if (statement) {
+    var words = statement.querySelectorAll(".w");
+    words.forEach(function (w, i) {
+      w.style.transitionDelay = Math.min(i * 45, 1200) + "ms";
     });
-  });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            statement.classList.add("lit");
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+      io.observe(statement);
+    } else {
+      statement.classList.add("lit");
+    }
+  }
 
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-
-  // Current year
+  /* ── current year ── */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
