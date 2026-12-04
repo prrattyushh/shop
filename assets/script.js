@@ -25,7 +25,7 @@
         hides on screens that already show a call action ─────── */
   var bar = document.querySelector("[data-actionbar]");
   var hero = document.querySelector(".hero");
-  var closeBand = document.querySelector(".close-band");
+  var hideZones = document.querySelectorAll(".cta-band, .visit-card");
 
   function onScroll() {
     if (!bar || !hero) return;
@@ -33,9 +33,12 @@
     var heroEnd = hero.offsetTop + hero.offsetHeight - 140;
     var show = y > heroEnd;
 
-    if (show && closeBand) {
-      var rect = closeBand.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) show = false; // close band shows its own Call button
+    if (show && hideZones.length) {
+      hideZones.forEach(function (zone) {
+        if (!show) return;
+        var rect = zone.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) show = false; // a call action is already on screen
+      });
     }
     bar.classList.toggle("show", show);
   }
