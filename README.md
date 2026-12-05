@@ -1,8 +1,8 @@
 # Allied Electrical & Gift Centre — Digital Business Card & Catalog
 
-A bright, premium, interactive one-pager for **Allied Electrical & Gift Centre** — Shop 15, NH-5, near Tara Devi Temple, Shoghi, Shimla (H.P.). It opens when someone taps the shop's **NFC tag**: it replaces the business card *and* acts as the product brochure.
+A vivid, electric, interactive one-pager for **Allied Electrical & Gift Centre** — Shop 15, NH-5, near Tara Devi Temple, Shoghi, Shimla (H.P.). It opens when someone taps the shop's **NFC tag**: it replaces the business card *and* acts as the product brochure.
 
-Design: white paper background, ink serif type (Fraunces), brass-gold accents, real photography, and motion everywhere it has a purpose — hero word-mask entrance, staggered scroll reveals, count-up specification numbers, animated catalog filtering, hover lifts, a brand ticker, and a sticky call bar on phones.
+Design: white ground with an electric blue→cyan→teal system — aurora blobs drifting behind the hero, gradient display type (Space Grotesk + Fraunces italic), glass spec chips floating over the photography, a dark aurora numbers band, and motion everywhere it has a purpose: hero word-mask entrance with blur, a cursor-following glow, magnetic call buttons, shimmer sweep on the gold call-to-action, staggered scroll reveals, count-up specs, animated catalog filtering, and a sticky call bar on phones.
 
 ## What's inside
 
@@ -11,7 +11,7 @@ index.html                → the whole page
 assets/styles.css         → design system (white/ink/gold tokens + motion)
 assets/script.js          → entrance, reveals, count-ups, catalog filters, phone bar
 assets/fonts/*.woff2      → self-hosted subset variable fonts (Fraunces + Inter)
-assets/og-image.jpg       → WhatsApp/share preview card
+assets/og-image.jpg       → WhatsApp/share preview card (aurora style)
 photos/*.jpg              → optimised photography
 contact.vcf               → "Save contact card" (adds the shop to a phone in one tap)
 ```
