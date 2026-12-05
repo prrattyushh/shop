@@ -1,35 +1,45 @@
 # Allied Electrical & Gift Centre — Digital Business Card & Catalog
 
-A premium, photograph-led one-pager for **Allied Electrical & Gift Centre**, NH-5, Shoghi, Shimla (H.P.). It opens when someone taps the shop's **NFC tag**: a digital business card (tap-to-call, WhatsApp, save contact) and a product catalog in one.
+A bright, premium, interactive one-pager for **Allied Electrical & Gift Centre** — Shop 15, NH-5, near Tara Devi Temple, Shoghi, Shimla (H.P.). It opens when someone taps the shop's **NFC tag**: it replaces the business card *and* acts as the product brochure.
 
-Design: dark-luxe night charcoal + brass gold, Fraunces serif display type, dense bento catalog with photography in the grid, a photographic statement band, a brand wall, and a gold call-to-action band. The hero enters once on load; one statement lights up word by word; every control answers hover/press.
+Design: white paper background, ink serif type (Fraunces), brass-gold accents, real photography, and motion everywhere it has a purpose — hero word-mask entrance, staggered scroll reveals, count-up specification numbers, animated catalog filtering, hover lifts, a brand ticker, and a sticky call bar on phones.
 
 ## What's inside
 
 ```
-index.html                → the whole site (single page)
-assets/styles.css         → design system (night/brass tokens, motion layer)
-assets/script.js          → hero entrance, phone bar, statement moment
-assets/favicon.svg        → brass bolt tile
-assets/fonts/*.woff2      → self-hosted subset variable fonts (Fraunces + Inter, ~340 KB)
-assets/og-image.jpg       → share preview card (WhatsApp etc.)
-photos/*.jpg              → optimised photography (≤100% of source resolution)
-contact.vcf               → "Save contact card" download (Sanjeev Kumar Sharma)
+index.html                → the whole page
+assets/styles.css         → design system (white/ink/gold tokens + motion)
+assets/script.js          → entrance, reveals, count-ups, catalog filters, phone bar
+assets/fonts/*.woff2      → self-hosted subset variable fonts (Fraunces + Inter)
+assets/og-image.jpg       → WhatsApp/share preview card
+photos/*.jpg              → optimised photography
+contact.vcf               → "Save contact card" (adds the shop to a phone in one tap)
 ```
 
-No build step, no frameworks, no third-party requests — fonts self-hosted, photos progressive JPEGs. The page transfers well under a megabyte, which matters when a customer taps an NFC tag on mobile data.
+No build step, no frameworks, no third-party requests. Transfers well under a megabyte — built for NFC taps on mobile data.
 
-## Sections
+## The catalog (interactive)
 
-1. **Hero (dark)** — name set large in serif, location chip, gold call action, the switch-wall photograph with a brass keyline, facts row, brand ticker
-2. **Catalog (light bento)** — photo tiles (switches, wire reels) interleaved with ruled product-list tiles (wires & cables, geysers, lighting & fans, conduits & protection) and the Gift Centre band
-3. **Statement band (dark)** — "It shelves only what carries its *warranty*…" lighting up word by word, with the filament-bulb photograph
-4. **Counter (light)** — the family story + dark Visit card: address, both phones, directions, WhatsApp
-5. **Brand wall (dark)** — 12-cell grid: Havells, Lauritz Knudsen, L&T, Bajaj, Racold, Anchor, Orient, Jaquar, Orpat, D-Plast, Rio, "…and more"
-6. **CTA band (gold)** — call + save contact card
-7. **Footer (dark)** — address set large, phones, WhatsApp, vCard, giant wordmark
+Filter chips (Everything / Switches & sockets / Wires & cables / Water heaters / Lighting & fans / Protection / Conduits / Gift centre) animate the product cards in and out. Every card carries **genuine, sourced product facts**:
 
-On phones a sticky **Call the shop / WhatsApp** bar follows the scroll (it hides over the visit card and the gold band, which already show call actions).
+- **Lauritz Knudsen** — ex-L&T Switchgear, Schneider group since 2020, renamed 2024; Englaze/Engem/Entice modular ranges, Exora switchgear
+- **Anchor by Panasonic** — Panasonic Life Solutions India since 2007; Roma, Penta Modular Zen (tested 2 lakh operations), Ziva; UNO Mini MCBs 3 kA
+- **Havells** — Life Line Plus S3 (HRFR), Life Guard (FR-LSH), Life Shield (HFFR); IS 694, 1100 V, 99.97% electrolytic copper, 0.5–6 sq mm, 90/180 m coils
+- **Racold** — Ariston Thermo Group, Italy; Andris Uno 10/15/25 L, Andris Slim, Altro i+ instant; titanium-enamel tanks, 8 bar, 2/3/5-year warranties
+- **Orient** — CK Birla group, fans since 1954; BLDC fans 28–45 W vs conventional 75–90 W; Aeroslim IoT 260 CMM, 5-yr warranty
+- **D-Plast** — rigid PVC conduits to IS 9537 pattern, 16–32 mm, 3 m lengths
+
+Every card's **Enquire** button opens WhatsApp with a pre-filled message about that exact category — the page works as an order-taking tool, not just a brochure.
+
+**"The numbers to ask for"** — a count-up strip teaching customers the specs that separate genuine product from grey market (1100 V, 10 kA, 30 mA, 8 bar, 2 lakh, 5 yr).
+
+## Contact layer
+
+- Tap-to-call mobile (+91 98163 66588) and landline (0177 2860786)
+- WhatsApp deep links with pre-filled messages per product category
+- Google listing link (share.google/hqXjSrqRyZJgWxLoX) and Maps directions
+- vCard download with the full address
+- Sticky Call/WhatsApp bar on phones (hides where a call action is already visible)
 
 ## Local preview
 
@@ -38,36 +48,13 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-## Going live (needed before writing the NFC tag)
+## Going live (before writing the NFC tag)
 
-The NFC tag should carry the **public URL** of the live site, not a localhost address:
-
-| Host | How |
-|---|---|
-| **Cloudflare Pages** (recommended) | Push this repo to GitHub → Cloudflare Pages → connect repo → deploy (no build command, output dir `/`) |
-| GitHub Pages | Repo Settings → Pages → Deploy from branch → root |
-| Netlify | Drag-and-drop the folder at app.netlify.com/drop |
-
-Test the live URL on your phone first: tap-to-call, WhatsApp, Maps and the vCard download should all work.
-
-## Writing the NFC tag
-
-1. Buy NTAG213/NTAG215 tags (stickers, cards, or a counter standee).
-2. Install the **NFC Tools** app (wakdev — free on Play Store/App Store).
-3. **Write** → **Add a record** → **URL** → paste the live URL → **Write** → hold the tag to the phone until it confirms.
-4. Optionally **lock** the tag (NFC Tools → Other → Lock tag) — permanent; test on a second phone first.
-5. Placement: a standee on the counter, beside the billing desk, and/or on the door. iPhones read NFC near the top edge; Androids near the back.
+Host it (Cloudflare Pages / GitHub Pages / Netlify drop — output dir `/`, no build command), test the live URL on a phone, then write the URL to an NTAG213/215 tag with the **NFC Tools** app (Write → Add record → URL). Optionally lock the tag after testing on a second phone.
 
 ## Customizing
 
-- **Phones / WhatsApp** — search `+919816366588` in `index.html` and replace everywhere, plus `contact.vcf`.
-- **Colors** — tokens at the top of `assets/styles.css` (`--night`, `--brass`, `--paper`).
-- **Catalog tiles / brands** — the `#catalog` and `#brands` sections in `index.html`.
-- **Photographs** — replace files in `photos/` with the shop's own shots at the same aspect ratios.
+- **Exact product list** — when ready, edit the `#catalog` cards in `index.html`; each card is self-contained with its own WhatsApp link.
+- **Phones / WhatsApp** — search `+919816366588` everywhere in `index.html` + `contact.vcf`.
+- **Colors** — tokens at the top of `assets/styles.css`.
 - **Share preview** — replace `assets/og-image.jpg` (1200×630).
-
-## Notes
-
-- Opening hours were not in the brief, so the page avoids an open-now claim; add hours to the Visit card once known.
-- Google Maps links use a search URL that resolves the shop; swap in the listing link once it exists.
-- Fonts: Fraunces and Inter (both SIL OFL), subset with pyftsubset.
